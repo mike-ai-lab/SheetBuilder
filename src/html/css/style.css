@@ -1,0 +1,135 @@
+/* MSHK STD SHEET — Panel styles */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #1e1e1e;
+  --surface:  #2a2a2a;
+  --border:   #3a3a3a;
+  --accent:   #c8a96e;
+  --text:     #e0e0e0;
+  --muted:    #888;
+  --danger:   #c0392b;
+  --radius:   4px;
+  --gap:      10px;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 12px;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---- Header ---- */
+#header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+#header .title { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--accent); }
+#header .version { font-size: 10px; color: var(--muted); }
+
+/* ---- Tabs ---- */
+#tabs {
+  display: flex;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+.tab {
+  padding: 7px 14px;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: .03em;
+  transition: color .15s, border-color .15s;
+}
+.tab:hover  { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ---- Panels ---- */
+#panels { flex: 1; overflow-y: auto; padding: var(--gap) 12px; }
+.panel  { display: none; }
+.panel.active { display: block; }
+
+/* ---- Form elements ---- */
+.field { margin-bottom: 8px; }
+.field label {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.field input[type=text],
+.field input[type=number],
+.field select {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 5px 7px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color .15s;
+}
+.field input:focus, .field select:focus { border-color: var(--accent); }
+
+.row { display: flex; gap: var(--gap); }
+.row .field { flex: 1; }
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-block;
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  transition: opacity .15s;
+}
+.btn:hover { opacity: .85; }
+.btn-primary  { background: var(--accent); color: #111; }
+.btn-ghost    { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-danger   { background: var(--danger); color: #fff; }
+.btn-row      { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+/* ---- Section heading inside a panel ---- */
+.sect-head {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin: 14px 0 8px;
+}
+.sect-head:first-child { margin-top: 0; }
+
+/* ---- Toast / status bar ---- */
+#statusbar {
+  flex-shrink: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 4px 12px;
+  font-size: 10px;
+  color: var(--muted);
+  min-height: 22px;
+}
+#statusbar.err { color: #e74c3c; }

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>MSHK STD SHEET</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================================================================ HEADER -->
+<div id="header">
+  <span class="title">MSHK STD SHEET</span>
+  <span class="version" id="ver-label">v—</span>
+</div>
+
+<!-- ================================================================ TABS -->
+<div id="tabs">
+  <div class="tab active" data-tab="sheet">Sheet</div>
+  <div class="tab" data-tab="section">Section</div>
+  <div class="tab" data-tab="callout">Callout</div>
+  <div class="tab" data-tab="tag">Mat. Tag</div>
+  <div class="tab" data-tab="level">Level</div>
+  <div class="tab" data-tab="break">Break</div>
+  <div class="tab" data-tab="iso">ISO</div>
+</div>
+
+<!-- ================================================================ PANELS -->
+<div id="panels">
+
+  <!-- ============================================================ SHEET -->
+  <div class="panel active" id="panel-sheet">
+    <div class="sect-head">Full Sheet Layout</div>
+    <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">
+      Opens the multi-step sheet builder form. Fill in project details, views and schedules,
+      then click Build Sheet.
+    </p>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="sheetBuild()">Open Sheet Builder</button>
+      <button class="btn btn-ghost"   onclick="sheetReset()">Reset Defaults</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ SECTION MARKER -->
+  <div class="panel" id="panel-section">
+    <div class="sect-head">Section Marker</div>
+    <div class="row">
+      <div class="field">
+        <label>Letter</label>
+        <input type="text" id="sm_letter" data-field="sm_letter" value="A" maxlength="2">
+      </div>
+      <div class="field">
+        <label>Total length (cm)</label>
+        <input type="number" id="sm_length" data-field="sm_length" value="346.9" step="1">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Arrow side</label>
+        <select id="sm_arrow" data-field="sm_arrow">
+          <option>Left</option><option>Right</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Line direction</label>
+        <select id="sm_linedir" data-field="sm_linedir">
+          <option>Down</option><option>Up</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Size factor</label>
+        <input type="number" id="sm_size" data-field="sm_size" value="1.0" step="0.1" min="0.1">
+      </div>
+      <div class="field">
+        <label>Dashed line</label>
+        <select id="sm_dashed" data-field="sm_dashed">
+          <option>No</option><option>Yes</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Plane</label>
+        <select id="sm_plane" data-field="sm_plane">
+          <option>Front (XZ)</option><option>Plan (XY)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Font</label>
+        <input type="text" id="sm_font" data-field="sm_font" value="Acumin Pro">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="sectionPlace()">▶ Place in Viewport</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ DETAIL CALLOUT -->
+  <div class="panel" id="panel-callout">
+    <div class="sect-head">Detail Callout</div>
+    <div class="row">
+      <div class="field">
+        <label>Label line 1</label>
+        <input type="text" id="dc_line1" data-field="dc_line1" value="DTL">
+      </div>
+      <div class="field">
+        <label>Label line 2 (number)</label>
+        <input type="text" id="dc_line2" data-field="dc_line2" value="03">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Boundary radius (cm)</label>
+        <input type="number" id="dc_boundary_r" data-field="dc_boundary_r" value="18.13" step="0.5">
+      </div>
+      <div class="field">
+        <label>Bubble radius (cm)</label>
+        <input type="number" id="dc_bubble_r" data-field="dc_bubble_r" value="11.27" step="0.5">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Bubble angle (deg)</label>
+        <input type="number" id="dc_angle" data-field="dc_angle" value="154.5" step="5">
+      </div>
+      <div class="field">
+        <label>Centre distance (cm)</label>
+        <input type="number" id="dc_dist" data-field="dc_dist" value="49.83" step="1">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Bubble line</label>
+        <select id="dc_bubble_line" data-field="dc_bubble_line">
+          <option>Dashed</option><option>Solid</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Size factor</label>
+        <input type="number" id="dc_size" data-field="dc_size" value="1.0" step="0.1" min="0.1">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Plane</label>
+        <select id="dc_plane" data-field="dc_plane">
+          <option>Front (XZ)</option><option>Plan (XY)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Font</label>
+        <input type="text" id="dc_font" data-field="dc_font" value="Acumin Pro">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="calloutPlace()">▶ Place in Viewport</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ MATERIAL TAG -->
+  <div class="panel" id="panel-tag">
+    <div class="sect-head">Material / Item Tag</div>
+    <div class="row">
+      <div class="field">
+        <label>Tag text</label>
+        <input type="text" id="mt_text" data-field="mt_text" value="WD02">
+      </div>
+      <div class="field">
+        <label>Leader length (cm)</label>
+        <input type="number" id="mt_leader" data-field="mt_leader" value="20.17" step="1">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Dot side</label>
+        <select id="mt_side" data-field="mt_side">
+          <option>Dot left</option><option>Dot right</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Size factor</label>
+        <input type="number" id="mt_size" data-field="mt_size" value="1.0" step="0.1" min="0.1">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Plane</label>
+        <select id="mt_plane" data-field="mt_plane">
+          <option>Front (XZ)</option><option>Plan (XY)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Font</label>
+        <input type="text" id="mt_font" data-field="mt_font" value="Acumin Pro">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="tagPlace()">▶ Place in Viewport</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ LEVEL MARKER -->
+  <div class="panel" id="panel-level">
+    <div class="sect-head">Level Marker</div>
+    <div class="row">
+      <div class="field">
+        <label>Label</label>
+        <input type="text" id="lm_label" data-field="lm_label" value="FFL ±0">
+      </div>
+      <div class="field">
+        <label>Dashed line length (cm)</label>
+        <input type="number" id="lm_line_length" data-field="lm_line_length" value="29.2" step="1">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Line side</label>
+        <select id="lm_side" data-field="lm_side">
+          <option>Left</option><option>Right</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Size factor</label>
+        <input type="number" id="lm_size" data-field="lm_size" value="1.0" step="0.1" min="0.1">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Plane</label>
+        <select id="lm_plane" data-field="lm_plane">
+          <option>Front (XZ)</option><option>Plan (XY)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Font</label>
+        <input type="text" id="lm_font" data-field="lm_font" value="Acumin Pro">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="levelPlace()">▶ Place in Viewport</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ BREAK LINE -->
+  <div class="panel" id="panel-break">
+    <div class="sect-head">Break Line</div>
+    <div class="row">
+      <div class="field">
+        <label>Total length (cm)</label>
+        <input type="number" id="lb_length" data-field="lb_length" value="110.63" step="5">
+      </div>
+      <div class="field">
+        <label>Direction</label>
+        <select id="lb_direction" data-field="lb_direction">
+          <option>Vertical</option><option>Horizontal</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Zigzags</label>
+        <select id="lb_zigzags" data-field="lb_zigzags">
+          <option>Both ends</option><option>Start only</option><option>End only</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Size factor</label>
+        <input type="number" id="lb_size" data-field="lb_size" value="1.0" step="0.1" min="0.1">
+      </div>
+    </div>
+    <div class="field">
+      <label>Plane</label>
+      <select id="lb_plane" data-field="lb_plane">
+        <option>Front (XZ)</option><option>Plan (XY)</option>
+      </select>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="breakPlace()">▶ Place in Viewport</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ ISO VIEW -->
+  <div class="panel" id="panel-iso">
+    <div class="sect-head">Make ISO View</div>
+    <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">
+      Select groups/components in the viewport first, then configure and run.
+    </p>
+    <div class="row">
+      <div class="field">
+        <label>Mode</label>
+        <select id="iso_mode" data-field="iso_mode">
+          <option>Copy beside original</option><option>Rotate in place</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Turn</label>
+        <select id="iso_turn" data-field="iso_turn">
+          <option>Left</option><option>Right</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>H rotation (deg)</label>
+        <input type="number" id="iso_h_angle" data-field="iso_h_angle" value="45" step="5">
+      </div>
+      <div class="field">
+        <label>V tilt (deg)</label>
+        <input type="number" id="iso_v_angle" data-field="iso_v_angle" value="45" step="5">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Gap beside original (cm)</label>
+        <input type="number" id="iso_gap" data-field="iso_gap" value="30" step="5">
+      </div>
+      <div class="field">
+        <label>Set camera</label>
+        <select id="iso_set_cam" data-field="iso_set_cam">
+          <option>Yes</option><option>No</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="isoRun()">▶ Run ISO on Selection</button>
+    </div>
+  </div>
+
+</div><!-- /panels -->
+
+<!-- ================================================================ STATUS -->
+<div id="statusbar">Ready.</div>
+
+<script src="js/panel.js"></script>
+<script>
+  // Inject version from Ruby via URL param ?v= is for cache bust only;
+  // version string is pushed by Ruby after dialog loads
+  window.mshkReceive = window.mshkReceive || function(){};
+  const _origReceive = window.mshkReceive;
+  window.mshkReceive = function(msg) {
+    if (msg.action === 'set_version') {
+      document.getElementById('ver-label').textContent = 'v' + msg.version;
+    } else if (msg.action === 'show_tab') {
+      showTab(msg.tab);
+    }
+    _origReceive(msg);
+  };
+  // notify Ruby the DOM is ready
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof sketchup !== 'undefined') sketchup.call('ready', {});
+  });
+</script>
+</body>
+</html>
